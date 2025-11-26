@@ -8,27 +8,31 @@ const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadChildren: () => import('../tab1/tab1.module').then(m => m.Tab1PageModule)
+        path: 'eingang',
+        loadChildren: () => import('../eingang/eingang.module').then(m => m.EingangPageModule)
       },
       {
-        path: 'tab2',
-        loadChildren: () => import('../tab2/tab2.module').then(m => m.Tab2PageModule)
+        path: 'todo',
+        loadChildren: () => import('../todo/todo.module').then(m => m.TodoPageModule)
       },
       {
-        path: 'tab3',
-        loadChildren: () => import('../tab3/tab3.module').then(m => m.Tab3PageModule)
+        path: 'delegieren',
+        loadChildren: () => import('../delegieren/delegieren.module').then(m => m.DelegierenPageModule)
+      },
+      {
+        path: 'einstellungen',
+        loadChildren: () => import('../einstellungen/einstellungen.module').then(m => m.EinstellungenPageModule)
       },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/tabs/eingang',
         pathMatch: 'full'
       }
     ]
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/eingang',
     pathMatch: 'full'
   }
 ];

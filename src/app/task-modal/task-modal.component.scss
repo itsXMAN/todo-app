@@ -1,0 +1,288 @@
+ion-header {
+    ion-toolbar {
+        --background: var(--ion-color-primary);
+        --color: var(--ion-color-primary-contrast);
+
+        ion-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        ion-button {
+            --color: var(--ion-color-primary-contrast);
+            font-weight: 500;
+        }
+    }
+}
+
+ion-content {
+    --background: var(--ion-background-color);
+}
+
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-section {
+    margin-bottom: 24px;
+
+    &:not(:last-child) {
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+}
+
+.button-group {
+    margin-top: 32px;
+    padding-top: 16px;
+
+    ion-button {
+        margin-bottom: 12px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+ion-item {
+    --background: #ffffff;
+    --border-radius: 12px;
+    --padding-start: 20px;
+    --inner-padding-end: 20px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+    ion-label {
+        margin-bottom: 8px;
+
+        &[position="stacked"] {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #374151;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            ion-icon {
+                font-size: 1.1rem;
+                color: var(--ion-color-primary);
+            }
+        }
+    }
+
+    ion-input,
+    ion-textarea {
+        --padding-start: 0;
+        --padding-top: 8px;
+        --padding-bottom: 8px;
+        font-size: 1rem;
+
+        &::part(native) {
+            border-bottom: 2px solid var(--ion-color-secondary);
+            transition: border-color 0.2s ease;
+
+            &:focus {
+                border-bottom-color: var(--ion-color-primary);
+            }
+        }
+    }
+
+    ion-note {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-top: 6px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        ion-icon {
+            font-size: 1rem;
+        }
+    }
+}
+
+ion-datetime-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--ion-color-primary) 0%, #c55231 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(224, 93, 56, 0.3);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+
+    &::before {
+        content: '📅';
+        font-size: 1.2rem;
+    }
+
+    &:hover {
+        box-shadow: 0 6px 20px rgba(224, 93, 56, 0.4);
+        transform: translateY(-2px);
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(224, 93, 56, 0.3);
+    }
+}
+
+ion-modal {
+    --border-radius: 20px;
+    --box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    --backdrop-opacity: 0.6;
+
+    ion-datetime {
+        --background: #ffffff;
+        --background-rgb: 255, 255, 255;
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+        // Calendar day cells
+        &::part(calendar-day) {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #374151;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgba(224, 93, 56, 0.1);
+            }
+        }
+
+        // Today's date
+        &::part(calendar-day-today) {
+            color: var(--ion-color-primary);
+            font-weight: 700;
+            background: rgba(224, 93, 56, 0.1);
+            border: 2px solid var(--ion-color-primary);
+        }
+
+        // Selected date
+        &::part(calendar-day-active) {
+            background: linear-gradient(135deg, var(--ion-color-primary) 0%, #c55231 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(224, 93, 56, 0.3);
+            transform: scale(1.05);
+        }
+
+        // Month/Year header
+        &::part(month-year-button) {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #1f2937;
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgba(224, 93, 56, 0.1);
+                color: var(--ion-color-primary);
+            }
+        }
+
+        // Weekday labels
+        &::part(calendar-day-of-week) {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        // Navigation buttons
+        &::part(chevron-button) {
+            color: var(--ion-color-primary);
+            border-radius: 10px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: rgba(224, 93, 56, 0.1);
+                transform: scale(1.1);
+            }
+        }
+
+        // Time picker wheels
+        &::part(wheel-item) {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        &::part(wheel-item-active) {
+            color: var(--ion-color-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        // Action buttons
+        ion-buttons {
+            padding: 12px 0 0;
+
+            ion-button {
+                font-weight: 600;
+                text-transform: none;
+                letter-spacing: 0.3px;
+
+                &[color="primary"] {
+                    --background: var(--ion-color-primary);
+                    --background-activated: #c55231;
+                    --color: #ffffff;
+                    border-radius: 10px;
+                    padding: 8px 20px;
+                }
+            }
+        }
+    }
+}
+
+ion-button {
+    --border-radius: 12px;
+    --padding-top: 14px;
+    --padding-bottom: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(224, 93, 56, 0.25);
+    transition: all 0.2s ease;
+
+    &:not([disabled]):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(224, 93, 56, 0.35);
+    }
+
+    &[disabled] {
+        opacity: 0.5;
+    }
+
+    &[fill="outline"] {
+        --box-shadow: none;
+        border: 2px solid currentColor;
+
+        &:hover {
+            --background: rgba(224, 93, 56, 0.05);
+        }
+    }
+
+    &[color="danger"] {
+        --box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+
+        &:hover {
+            --box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+        }
+    }
+}

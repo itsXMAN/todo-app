@@ -35,3 +35,48 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Custom Variables */
+:root {
+  --ion-color-primary: #e05d38;
+  --ion-color-primary-rgb: 224, 93, 56;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #c55231;
+  --ion-color-primary-tint: #e36d4c;
+
+  --ion-color-secondary: #f3f4f6;
+  --ion-color-secondary-rgb: 243, 244, 246;
+  --ion-color-secondary-contrast: #4b5563;
+  --ion-color-secondary-contrast-rgb: 75, 85, 99;
+  --ion-color-secondary-shade: #d6d7d9;
+  --ion-color-secondary-tint: #f4f5f7;
+
+  --ion-background-color: #f9fafb;
+}
+
+/* Custom Styles */
+ion-card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+ion-item {
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+ion-content {
+  --background: var(--ion-background-color);
+}
+
+ion-tab-bar {
+  --background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.header-md::after {
+  background-image: none;
+}

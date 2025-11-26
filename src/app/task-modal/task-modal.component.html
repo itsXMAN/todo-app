@@ -1,0 +1,76 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ mode === 'add' ? 'Neue Aufgabe' : 'Aufgabe bearbeiten' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">
+        <ion-icon slot="icon-only" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-container">
+    <!-- Basic Information Section -->
+    <div class="form-section">
+      <ion-item lines="none">
+        <ion-label position="stacked">Titel *</ion-label>
+        <ion-input [(ngModel)]="title" placeholder="Was ist zu tun?" required></ion-input>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Beschreibung</ion-label>
+        <ion-textarea [(ngModel)]="description" placeholder="Details hinzufügen..." rows="3"
+          auto-grow="true"></ion-textarea>
+      </ion-item>
+    </div>
+
+    <!-- Time & Scheduling Section -->
+    <div class="form-section">
+      <ion-item lines="none">
+        <ion-label position="stacked">Dauer (Minuten)</ion-label>
+        <ion-input type="number" [(ngModel)]="duration" placeholder="z.B. 30" min="1"></ion-input>
+        <ion-note slot="helper">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          Unter 2 Minuten wird sofort erledigt!
+        </ion-note>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-label position="stacked">Fälligkeitsdatum</ion-label>
+        <ion-datetime-button datetime="datetime"></ion-datetime-button>
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime id="datetime" presentation="date" [(ngModel)]="dueDate" [showDefaultButtons]="true"
+              doneText="Fertig" cancelText="Abbrechen" [min]="minDate">
+            </ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </ion-item>
+    </div>
+
+    <!-- Delegation Section -->
+    <div class="form-section">
+      <ion-item lines="none">
+        <ion-label position="stacked">
+          <ion-icon name="people-outline"></ion-icon>
+          Delegieren an
+        </ion-label>
+        <ion-input [(ngModel)]="delegateTo" placeholder="Name der Person"></ion-input>
+      </ion-item>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="button-group">
+      <ion-button expand="block" (click)="save()" [disabled]="!title">
+        <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+        Speichern
+      </ion-button>
+
+      <ion-button *ngIf="mode === 'edit'" expand="block" color="danger" fill="outline" (click)="delete()">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        Löschen
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
